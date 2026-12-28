@@ -357,4 +357,4 @@ In general, these licenses allow permissive use of the project, including creati
         that apply to the Licensor or You, including from the legal
         processes of any jurisdiction or authority.
 
-<details>
+</details>

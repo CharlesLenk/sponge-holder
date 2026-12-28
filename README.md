@@ -1,6 +1,8 @@
 # Sponge Holder
 
-A sponge holder for kitchen sponges. Can hold two standard sized foam and silicone sponges. Cutouts aid in drying the sponge, and an integrated dish catches drips. The model has a void in the based so weights can be added while printing to help prevent tipping.
+A holder for two standard size kitchen sponges, with cutouts to help them dry and a dish to catch drips. There's also a void in the the base, so weights can be added while printing to prevent tipping. For more about this design
+and links to model files, see it on my website:
+[Mostly Useful Stuff](https://mostlyusefulstuff.com/project/sponge-holder).
 
 ![](images/with_sponges.jpg)
 |||
@@ -11,7 +13,7 @@ A sponge holder for kitchen sponges. Can hold two standard sized foam and silico
 
 This model is designed to be printed on a standard consumer grade FDM printer with a 0.4mm nozzle. Any standard filament can be used, but PLA is recommended because it's low cost and handles overhangs well.
 
-If you want to add weight when printing this model, add a pause step before before the top is added to the interior void:
+If you want to add weight when printing this model, add a pause step before the top is added to the interior void:
 
 ![](images/bottom_void.jpg)
 
@@ -27,7 +29,7 @@ During this pause, place the weights you plan to use inside the print, then resu
 
 |Image|Name|File|Description|
 |-|-|-|-|
-|![](images/holder_model.png)|`Sponge Holder`|`sponge holder.scad`|The sponge holder.|
+|![](images/holder_model.png)|`sponge_holder`|`sponge holder.scad`|The sponge holder.|
 
 # Project Setup for Local Editing
 
@@ -35,7 +37,8 @@ Everything below this point is only relevant if you want to download this projec
 
 ## Cloning this Repository
 
-This project uses a submodule for common SCAD code. If the submodule is not initialized, the `openscad-utilities` directory will be empty, and the project won't render.
+This project uses a submodule for common SCAD code. If the submodule is not initialized, the `openscad-utilities`
+directory will be empty, and the project won't render.
 
 To get the submodule code when cloning, add the `--recurse-submodules` option to the clone command. For example:
 > `git clone [Project URL] --recurse-submodules`
@@ -47,15 +50,23 @@ If you've already cloned the project, run this command in the project root to pu
 
 There are two options for exporting the models:
 
-1. Manually through the [OpenSCAD](https://openscad.org/) UI.
-2. Through the provided export script.
+1. Through the provided [SCAD Export](https://github.com/CharlesLenk/scad-export) script.
+2. Manually through the [OpenSCAD](https://openscad.org/) UI.
 
-As of 2024, the OpenSCAD development preview uses a new rendering engine called Manifold. Using the development preview with Manifold will render the models many times faster, regardless of how you export this project.
+Using a version of OpenSCAD with the Manifold rendering engine enabled is recommended. Manifold renders the models many
+times faster than the older CGAL engine, regardless of how you export this project.
 
-### 1. Exporting Manually
+### 1. Exporting with the Script
 
-The `export map.scad` file contains an `if/else` condition where the call to generate each part can be seen. You can either write OpenSCAD code using these calls to build up a print plate, or the part "name" can be manually edited to select each part, which can then be rendered and exported through the OpenSCAD UI like any other project.
+The `export.py` script depends on SCAD Export. To set up SCAD Export and run the script, follow the
+[SCAD Export quick start guide](https://github.com/CharlesLenk/scad-export/wiki/1.-Usage#quick-start).
 
-### 2. Exporting using the Script
+### 2. Exporting Manually
 
-The export script, `export.py`, depends on the [SCAD Export](https://github.com/CharlesLenk/scad_export) library. To use this script follow the instructions in the SCAD Export documentation.
+1. Open `export map.scad` in OpenSCAD. This is the file that's used by the export script, and has a reference to the
+models in the project. For more advanced control over the model, or if no `export map.scad` exists in the project, the
+project `.scad` files can be used instead.
+2. Set `name` at the top of `export map.scad` to the model to export, for example `name = "example_model";`. The
+available names are listed in the `if/else` block in the same file.
+3. If the file has other variables at the top, such as a size, set those to the values you want.
+4. Using OpenSCAD's menu options, render the model, then export it.
